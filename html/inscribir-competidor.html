@@ -189,7 +189,6 @@
             <div id="message" class="message"></div>
 
             <form id="inscribirCompetidorForm">
-                <!-- Datos Personales -->
                 <div class="form-section">
                     <div class="section-title">📋 Datos Personales</div>
 
@@ -219,7 +218,6 @@
                     </div>
                 </div>
 
-                <!-- Datos de Contacto -->
                 <div class="form-section">
                     <div class="section-title">📞 Datos de Contacto</div>
 
@@ -238,7 +236,6 @@
                     </div>
                 </div>
 
-                <!-- Datos del Robot y Competencia -->
                 <div class="form-section">
                     <div class="section-title">🤖 Datos de Competencia</div>
 
@@ -280,7 +277,6 @@
     </div>
 
     <script>
-        // Cargar clubes y categorías al iniciar
         window.addEventListener('DOMContentLoaded', function () {
             cargarClubes();
             cargarCategorias();
@@ -294,7 +290,6 @@
                 const select = document.getElementById('idClub');
                 select.innerHTML = '<option value="">Selecciona un club</option>';
 
-                // Filtrar solo clubes activos
                 const clubesActivos = clubes.filter(club => club.estado === 'Activo');
 
                 clubesActivos.forEach(club => {
@@ -357,7 +352,6 @@
                 }
             };
 
-            // Validaciones
             if (!competidorData.nombre || !competidorData.apellido || !competidorData.documentoIdentidad ||
                 !competidorData.edad || !competidorData.correo || !competidorData.telefono ||
                 !competidorData.nombreRobot || !competidorData.club.idClub || !competidorData.categoria.idCategoria) {
@@ -365,26 +359,22 @@
                 return;
             }
 
-            // Validar DNI (8 dígitos)
             if (!/^\d{8}$/.test(competidorData.documentoIdentidad)) {
                 showMessage('El DNI debe tener 8 dígitos', 'error');
                 return;
             }
 
-            // Validar email
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailRegex.test(competidorData.correo)) {
                 showMessage('Por favor ingresa un correo válido', 'error');
                 return;
             }
 
-            // Validar teléfono (9 dígitos)
             if (!/^\d{9}$/.test(competidorData.telefono)) {
                 showMessage('El teléfono debe tener 9 dígitos', 'error');
                 return;
             }
 
-            // Validar edad
             if (competidorData.edad < 8 || competidorData.edad > 18) {
                 showMessage('La edad debe estar entre 8 y 18 años', 'error');
                 return;

@@ -329,20 +329,17 @@
                     </tr>
                 </thead>
                 <tbody id="usuariosTableBody">
-                    <!-- Los usuarios se cargarán aquí -->
                 </tbody>
             </table>
         </div>
     </div>
 
-    <!-- Modal para cambiar rol -->
     <div id="modal" class="modal">
         <div class="modal-content">
             <div class="modal-header">Cambiar Rol de Usuario</div>
             
             <div class="modal-body">
                 <div class="usuario-info" id="usuarioInfo">
-                    <!-- Info del usuario se cargará aquí -->
                 </div>
 
                 <form id="cambiarRolForm">
@@ -371,7 +368,6 @@
     <script>
         let usuarioSeleccionado = null;
 
-        // Cargar usuarios al iniciar
         window.addEventListener('DOMContentLoaded', cargarUsuarios);
 
         async function cargarUsuarios() {
@@ -465,7 +461,6 @@
                 return;
             }
 
-            // Verificar que sea diferente al actual
             if (idRol === usuarioSeleccionado.rol.idRol) {
                 showMessage('El usuario ya tiene ese rol', 'error');
                 return;

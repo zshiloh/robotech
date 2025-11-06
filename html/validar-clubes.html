@@ -242,7 +242,6 @@
         </div>
 
         <div id="clubesContainer" class="clubes-grid" style="display: none;">
-            <!-- Los clubes se cargarán aquí dinámicamente -->
         </div>
 
         <div id="emptyState" class="empty-state" style="display: none;">
@@ -252,7 +251,6 @@
     </div>
 
     <script>
-        // Cargar clubes pendientes al iniciar
         window.addEventListener('DOMContentLoaded', cargarClubesPendientes);
 
         async function cargarClubesPendientes() {
@@ -356,9 +354,8 @@
                 return;
             }
 
-            // Obtener ID del admin (desde localStorage si está guardado)
             const usuario = JSON.parse(localStorage.getItem('usuario') || '{}');
-            const idAdmin = usuario.idUsuario || 2; // Default admin si no hay sesión
+            const idAdmin = usuario.idUsuario || 2;
 
             try {
                 const response = await fetch(`http://localhost:8080/api/clubes/${idClub}/aprobar`, {
@@ -376,14 +373,12 @@
                 if (data.success) {
                     showMessage('¡Club aprobado exitosamente!', 'success');
 
-                    // Remover tarjeta del DOM
                     const card = document.getElementById(`club-${idClub}`);
                     if (card) {
                         card.style.animation = 'slideOut 0.3s';
                         setTimeout(() => {
                             card.remove();
 
-                            // Verificar si quedan clubes
                             const container = document.getElementById('clubesContainer');
                             if (container.children.length === 0) {
                                 container.style.display = 'none';
@@ -405,7 +400,7 @@
             const observacion = prompt('Motivo del rechazo (opcional):');
 
             if (observacion === null) {
-                return; // Usuario canceló
+                return;
             }
 
             try {
@@ -424,7 +419,6 @@
                 if (data.success) {
                     showMessage('Club rechazado', 'success');
 
-                    // Remover tarjeta del DOM
                     const card = document.getElementById(`club-${idClub}`);
                     if (card) {
                         card.style.animation = 'slideOut 0.3s';

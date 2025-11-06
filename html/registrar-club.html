@@ -234,7 +234,6 @@
         form.addEventListener('submit', async function (e) {
             e.preventDefault();
 
-            // Obtener datos del formulario
             const clubData = {
                 nombreClub: document.getElementById('nombreClub').value.trim(),
                 representante: document.getElementById('representante').value.trim(),
@@ -243,32 +242,27 @@
                 direccion: document.getElementById('direccion').value.trim()
             };
 
-            // Validaciones
             if (!clubData.nombreClub || !clubData.representante || !clubData.correoRepresentante ||
                 !clubData.telefono || !clubData.direccion) {
                 showMessage('Por favor completa todos los campos', 'error');
                 return;
             }
 
-            // Validar email
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailRegex.test(clubData.correoRepresentante)) {
                 showMessage('Por favor ingresa un correo válido', 'error');
                 return;
             }
 
-            // Validar teléfono (9 dígitos)
             if (!/^\d{9}$/.test(clubData.telefono)) {
                 showMessage('El teléfono debe tener 9 dígitos', 'error');
                 return;
             }
 
-            // Deshabilitar botón
             btnSubmit.disabled = true;
             btnSubmit.textContent = 'Registrando...';
 
             try {
-                // Llamada al backend
                 const response = await fetch('http://localhost:8080/api/clubes', {
                     method: 'POST',
                     headers: {
@@ -282,10 +276,8 @@
                 if (data.success) {
                     showMessage('¡Club registrado exitosamente! Estado: Pendiente de validación', 'success');
 
-                    // Limpiar formulario
                     form.reset();
 
-                    // Redirigir después de 2 segundos
                     setTimeout(() => {
                         window.location.href = '../dashboard-admin.html';
                     }, 2000);

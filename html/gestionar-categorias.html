@@ -284,11 +284,9 @@
         <div id="message" class="message"></div>
 
         <div id="categoriasContainer" class="categorias-grid">
-            <!-- Las categorías se cargarán aquí -->
         </div>
     </div>
 
-    <!-- Modal para Crear/Editar Categoría -->
     <div id="modal" class="modal">
         <div class="modal-content">
             <div class="modal-header" id="modalTitle">Nueva Categoría</div>
@@ -329,7 +327,6 @@
     <script>
         let modoEdicion = false;
 
-        // Cargar categorías al iniciar
         window.addEventListener('DOMContentLoaded', cargarCategorias);
 
         async function cargarCategorias() {
@@ -419,7 +416,6 @@
                 activo: true
             };
 
-            // Validar edades
             if (categoriaData.edadMinima >= categoriaData.edadMaxima) {
                 showMessage('La edad mínima debe ser menor que la máxima', 'error');
                 return;
@@ -474,11 +470,9 @@
             }
 
             try {
-                // Obtener datos actuales
                 const response = await fetch(`http://localhost:8080/api/categorias/${idCategoria}`);
                 const categoria = await response.json();
 
-                // Actualizar estado
                 categoria.activo = !estadoActual;
 
                 const updateResponse = await fetch(`http://localhost:8080/api/categorias/${idCategoria}`, {
