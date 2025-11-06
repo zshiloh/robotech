@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROBOTECH - Gestionar Categorías</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="shortcut icon" href="../img/icon.png" type="image/x-icon">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Fira Code', monospace;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .page-title {
+            font-size: 32px;
+        }
+
+        .btn-nueva {
+            background: rgba(76, 175, 80, 0.9);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-nueva:hover {
+            background: rgba(76, 175, 80, 1);
+            transform: translateY(-2px);
+        }
+
+        .categorias-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .categoria-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .categoria-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .categoria-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .categoria-nombre {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .categoria-badge {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-activo {
+            background: rgba(76, 175, 80, 0.3);
+            border: 2px solid rgba(76, 175, 80, 0.6);
+        }
+
+        .badge-inactivo {
+            background: rgba(244, 67, 54, 0.3);
+            border: 2px solid rgba(244, 67, 54, 0.6);
+        }
+
+        .categoria-descripcion {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .categoria-info {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .info-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+
+        .categoria-actions {
+            display: flex;
+            gap: 10px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-editar {
+            background: rgba(33, 150, 243, 0.8);
+            color: white;
+        }
+
+        .btn-editar:hover {
+            background: rgba(33, 150, 243, 1);
+        }
+
+        .btn-toggle {
+            background: rgba(255, 152, 0, 0.8);
+            color: white;
+        }
+
+        .btn-toggle:hover {
+            background: rgba(255, 152, 0, 1);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: rgba(102, 126, 234, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            color: white;
+        }
+
+        .modal-header {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: 'Fira Code', monospace;
+            box-sizing: border-box;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-volver {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Fira Code', monospace;
+            margin-bottom: 20px;
+        }
+
+        .btn-volver:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message-success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 2px solid rgba(76, 175, 80, 0.5);
+            color: #a5d6a7;
+        }
+
+        .message-error {
+            background: rgba(244, 67, 54, 0.2);
+            border: 2px solid rgba(244, 67, 54, 0.5);
+            color: #ef9a9a;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+        <button class="btn-volver" onclick="window.history.back()">← Volver</button>
+
+        <div class="page-header">
+            <h1 class="page-title">🏆 Gestionar Categorías</h1>
+            <button class="btn-nueva" onclick="abrirModal()">+ Nueva Categoría</button>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div id="categoriasContainer" class="categorias-grid">
+            <!-- Las categorías se cargarán aquí -->
+        </div>
+    </div>
+
+    <!-- Modal para Crear/Editar Categoría -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" id="modalTitle">Nueva Categoría</div>
+
+            <form id="categoriaForm">
+                <input type="hidden" id="idCategoria">
+
+                <div class="form-group">
+                    <label for="nombreCategoria">Nombre de la Categoría *</label>
+                    <input type="text" id="nombreCategoria" placeholder="Ej: Sumo Junior" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="descripcion">Descripción *</label>
+                    <textarea id="descripcion" placeholder="Describe la categoría..." required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edadMinima">Edad Mínima *</label>
+                        <input type="number" id="edadMinima" min="8" max="18" placeholder="8" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edadMaxima">Edad Máxima *</label>
+                        <input type="number" id="edadMaxima" min="8" max="18" placeholder="18" required>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="btnGuardar">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let modoEdicion = false;
+
+        // Cargar categorías al iniciar
+        window.addEventListener('DOMContentLoaded', cargarCategorias);
+
+        async function cargarCategorias() {
+            try {
+                const response = await fetch('http://localhost:8080/api/categorias');
+                const categorias = await response.json();
+
+                const container = document.getElementById('categoriasContainer');
+                container.innerHTML = '';
+
+                categorias.forEach(cat => {
+                    container.appendChild(crearTarjetaCategoria(cat));
+                });
+
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage('Error al cargar las categorías', 'error');
+            }
+        }
+
+        function crearTarjetaCategoria(cat) {
+            const card = document.createElement('div');
+            card.className = 'categoria-card';
+            card.id = `cat-${cat.idCategoria}`;
+
+            const badgeClass = cat.activo ? 'badge-activo' : 'badge-inactivo';
+            const badgeText = cat.activo ? 'Activo' : 'Inactivo';
+            const toggleText = cat.activo ? 'Desactivar' : 'Activar';
+
+            card.innerHTML = `
+                <div class="categoria-header">
+                    <div class="categoria-nombre">${cat.nombreCategoria}</div>
+                    <span class="categoria-badge ${badgeClass}">${badgeText}</span>
+                </div>
+                
+                <div class="categoria-descripcion">${cat.descripcion}</div>
+                
+                <div class="categoria-info">
+                    <div class="info-badge">📅 Min: ${cat.edadMinima} años</div>
+                    <div class="info-badge">📅 Max: ${cat.edadMaxima} años</div>
+                </div>
+
+                <div class="categoria-actions">
+                    <button class="btn-action btn-editar" onclick='editarCategoria(${JSON.stringify(cat)})'>
+                        ✏️ Editar
+                    </button>
+                    <button class="btn-action btn-toggle" onclick="toggleCategoria(${cat.idCategoria}, ${cat.activo})">
+                        ${toggleText}
+                    </button>
+                </div>
+            `;
+
+            return card;
+        }
+
+        function abrirModal() {
+            modoEdicion = false;
+            document.getElementById('modalTitle').textContent = 'Nueva Categoría';
+            document.getElementById('categoriaForm').reset();
+            document.getElementById('idCategoria').value = '';
+            document.getElementById('modal').classList.add('show');
+        }
+
+        function editarCategoria(cat) {
+            modoEdicion = true;
+            document.getElementById('modalTitle').textContent = 'Editar Categoría';
+            document.getElementById('idCategoria').value = cat.idCategoria;
+            document.getElementById('nombreCategoria').value = cat.nombreCategoria;
+            document.getElementById('descripcion').value = cat.descripcion;
+            document.getElementById('edadMinima').value = cat.edadMinima;
+            document.getElementById('edadMaxima').value = cat.edadMaxima;
+            document.getElementById('modal').classList.add('show');
+        }
+
+        function cerrarModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        document.getElementById('categoriaForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const categoriaData = {
+                nombreCategoria: document.getElementById('nombreCategoria').value.trim(),
+                descripcion: document.getElementById('descripcion').value.trim(),
+                edadMinima: parseInt(document.getElementById('edadMinima').value),
+                edadMaxima: parseInt(document.getElementById('edadMaxima').value),
+                activo: true
+            };
+
+            // Validar edades
+            if (categoriaData.edadMinima >= categoriaData.edadMaxima) {
+                showMessage('La edad mínima debe ser menor que la máxima', 'error');
+                return;
+            }
+
+            const btnGuardar = document.getElementById('btnGuardar');
+            btnGuardar.disabled = true;
+            btnGuardar.textContent = 'Guardando...';
+
+            try {
+                let url = 'http://localhost:8080/api/categorias';
+                let method = 'POST';
+
+                if (modoEdicion) {
+                    const idCategoria = document.getElementById('idCategoria').value;
+                    url = `http://localhost:8080/api/categorias/${idCategoria}`;
+                    method = 'PUT';
+                }
+
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(categoriaData)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showMessage(modoEdicion ? 'Categoría actualizada' : 'Categoría creada', 'success');
+                    cerrarModal();
+                    cargarCategorias();
+                } else {
+                    showMessage(data.message || 'Error al guardar', 'error');
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage('Error al conectar con el servidor', 'error');
+            } finally {
+                btnGuardar.disabled = false;
+                btnGuardar.textContent = 'Guardar';
+            }
+        });
+
+        async function toggleCategoria(idCategoria, estadoActual) {
+            const accion = estadoActual ? 'desactivar' : 'activar';
+
+            if (!confirm(`¿Estás seguro de ${accion} esta categoría?`)) {
+                return;
+            }
+
+            try {
+                // Obtener datos actuales
+                const response = await fetch(`http://localhost:8080/api/categorias/${idCategoria}`);
+                const categoria = await response.json();
+
+                // Actualizar estado
+                categoria.activo = !estadoActual;
+
+                const updateResponse = await fetch(`http://localhost:8080/api/categorias/${idCategoria}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(categoria)
+                });
+
+                const data = await updateResponse.json();
+
+                if (data.success) {
+                    showMessage(`Categoría ${estadoActual ? 'desactivada' : 'activada'}`, 'success');
+                    cargarCategorias();
+                } else {
+                    showMessage('Error al actualizar el estado', 'error');
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage('Error al conectar con el servidor', 'error');
+            }
+        }
+
+        function showMessage(text, type) {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = text;
+            messageEl.className = 'message show message-' + type;
+
+            setTimeout(() => {
+                messageEl.classList.remove('show');
+            }, 5000);
+        }
+    </script>
+</body>
+
+</html>

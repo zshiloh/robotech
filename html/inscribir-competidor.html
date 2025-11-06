@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROBOTECH - Inscribir Competidor</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="shortcut icon" href="../img/icon.png" type="image/x-icon">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Fira Code', monospace;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .page-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .form-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            color: white;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            transition: all 0.3s;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: #764ba2;
+            color: white;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: rgba(76, 175, 80, 0.9);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: rgba(76, 175, 80, 1);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:disabled {
+            background: rgba(128, 128, 128, 0.5);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message-success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 2px solid rgba(76, 175, 80, 0.5);
+            color: #a5d6a7;
+        }
+
+        .message-error {
+            background: rgba(244, 67, 54, 0.2);
+            border: 2px solid rgba(244, 67, 54, 0.5);
+            color: #ef9a9a;
+        }
+
+        .required {
+            color: #ff6b6b;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+        <div class="page-header">
+            <h1>👤 Inscribir Competidor</h1>
+            <p>Registra un nuevo competidor para el torneo</p>
+        </div>
+
+        <div class="form-card">
+            <div id="message" class="message"></div>
+
+            <form id="inscribirCompetidorForm">
+                <!-- Datos Personales -->
+                <div class="form-section">
+                    <div class="section-title">📋 Datos Personales</div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre">Nombre <span class="required">*</span></label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="apellido">Apellido <span class="required">*</span></label>
+                            <input type="text" id="apellido" name="apellido" placeholder="Ej: García" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="documentoIdentidad">DNI <span class="required">*</span></label>
+                            <input type="text" id="documentoIdentidad" name="documentoIdentidad"
+                                placeholder="Ej: 12345678" maxlength="8" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="edad">Edad <span class="required">*</span></label>
+                            <input type="number" id="edad" name="edad" placeholder="Ej: 17" min="8" max="18" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Datos de Contacto -->
+                <div class="form-section">
+                    <div class="section-title">📞 Datos de Contacto</div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="correo">Correo Electrónico <span class="required">*</span></label>
+                            <input type="email" id="correo" name="correo" placeholder="Ej: juan.garcia@email.com"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefono">Teléfono <span class="required">*</span></label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="Ej: 999888777" maxlength="9"
+                                required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Datos del Robot y Competencia -->
+                <div class="form-section">
+                    <div class="section-title">🤖 Datos de Competencia</div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombreRobot">Nombre del Robot <span class="required">*</span></label>
+                            <input type="text" id="nombreRobot" name="nombreRobot" placeholder="Ej: Thunder Bot"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="idClub">Club <span class="required">*</span></label>
+                            <select id="idClub" name="idClub" required>
+                                <option value="">Cargando clubes...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="idCategoria">Categoría <span class="required">*</span></label>
+                            <select id="idCategoria" name="idCategoria" required>
+                                <option value="">Cargando categorías...</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="btn-container">
+                    <button type="button" class="btn btn-secondary" onclick="window.history.back()">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="btnSubmit">
+                        Inscribir Competidor
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Cargar clubes y categorías al iniciar
+        window.addEventListener('DOMContentLoaded', function () {
+            cargarClubes();
+            cargarCategorias();
+        });
+
+        async function cargarClubes() {
+            try {
+                const response = await fetch('http://localhost:8080/api/clubes');
+                const clubes = await response.json();
+
+                const select = document.getElementById('idClub');
+                select.innerHTML = '<option value="">Selecciona un club</option>';
+
+                // Filtrar solo clubes activos
+                const clubesActivos = clubes.filter(club => club.estado === 'Activo');
+
+                clubesActivos.forEach(club => {
+                    const option = document.createElement('option');
+                    option.value = club.idClub;
+                    option.textContent = club.nombreClub;
+                    select.appendChild(option);
+                });
+
+                if (clubesActivos.length === 0) {
+                    select.innerHTML = '<option value="">No hay clubes activos</option>';
+                }
+
+            } catch (error) {
+                console.error('Error al cargar clubes:', error);
+                document.getElementById('idClub').innerHTML = '<option value="">Error al cargar</option>';
+            }
+        }
+
+        async function cargarCategorias() {
+            try {
+                const response = await fetch('http://localhost:8080/api/categorias');
+                const categorias = await response.json();
+
+                const select = document.getElementById('idCategoria');
+                select.innerHTML = '<option value="">Selecciona una categoría</option>';
+
+                categorias.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat.idCategoria;
+                    option.textContent = `${cat.nombreCategoria} (${cat.edadMinima}-${cat.edadMaxima} años)`;
+                    select.appendChild(option);
+                });
+
+            } catch (error) {
+                console.error('Error al cargar categorías:', error);
+                document.getElementById('idCategoria').innerHTML = '<option value="">Error al cargar</option>';
+            }
+        }
+
+        const form = document.getElementById('inscribirCompetidorForm');
+        const btnSubmit = document.getElementById('btnSubmit');
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const competidorData = {
+                nombre: document.getElementById('nombre').value.trim(),
+                apellido: document.getElementById('apellido').value.trim(),
+                documentoIdentidad: document.getElementById('documentoIdentidad').value.trim(),
+                edad: parseInt(document.getElementById('edad').value),
+                correo: document.getElementById('correo').value.trim(),
+                telefono: document.getElementById('telefono').value.trim(),
+                nombreRobot: document.getElementById('nombreRobot').value.trim(),
+                club: {
+                    idClub: parseInt(document.getElementById('idClub').value)
+                },
+                categoria: {
+                    idCategoria: parseInt(document.getElementById('idCategoria').value)
+                }
+            };
+
+            // Validaciones
+            if (!competidorData.nombre || !competidorData.apellido || !competidorData.documentoIdentidad ||
+                !competidorData.edad || !competidorData.correo || !competidorData.telefono ||
+                !competidorData.nombreRobot || !competidorData.club.idClub || !competidorData.categoria.idCategoria) {
+                showMessage('Por favor completa todos los campos', 'error');
+                return;
+            }
+
+            // Validar DNI (8 dígitos)
+            if (!/^\d{8}$/.test(competidorData.documentoIdentidad)) {
+                showMessage('El DNI debe tener 8 dígitos', 'error');
+                return;
+            }
+
+            // Validar email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(competidorData.correo)) {
+                showMessage('Por favor ingresa un correo válido', 'error');
+                return;
+            }
+
+            // Validar teléfono (9 dígitos)
+            if (!/^\d{9}$/.test(competidorData.telefono)) {
+                showMessage('El teléfono debe tener 9 dígitos', 'error');
+                return;
+            }
+
+            // Validar edad
+            if (competidorData.edad < 8 || competidorData.edad > 18) {
+                showMessage('La edad debe estar entre 8 y 18 años', 'error');
+                return;
+            }
+
+            btnSubmit.disabled = true;
+            btnSubmit.textContent = 'Inscribiendo...';
+
+            try {
+                const response = await fetch('http://localhost:8080/api/competidores', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(competidorData)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showMessage('¡Competidor inscrito exitosamente!', 'success');
+                    form.reset();
+
+                    setTimeout(() => {
+                        window.history.back();
+                    }, 2000);
+                } else {
+                    showMessage(data.message || 'Error al inscribir el competidor', 'error');
+                    btnSubmit.disabled = false;
+                    btnSubmit.textContent = 'Inscribir Competidor';
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage('Error al conectar con el servidor', 'error');
+                btnSubmit.disabled = false;
+                btnSubmit.textContent = 'Inscribir Competidor';
+            }
+        });
+
+        function showMessage(text, type) {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = text;
+            messageEl.className = 'message show message-' + type;
+
+            setTimeout(() => {
+                messageEl.classList.remove('show');
+            }, 5000);
+        }
+    </script>
+</body>
+
+</html>

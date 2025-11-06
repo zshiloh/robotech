@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROBOTECH - Gestionar Roles</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="shortcut icon" href="../img/icon.png" type="image/x-icon">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Fira Code', monospace;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .btn-volver {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Fira Code', monospace;
+            margin-bottom: 20px;
+        }
+
+        .btn-volver:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .usuarios-table-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: white;
+        }
+
+        thead {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        tbody tr {
+            transition: all 0.3s;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .rol-badge {
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .rol-admin {
+            background: rgba(244, 67, 54, 0.3);
+            border: 2px solid rgba(244, 67, 54, 0.6);
+        }
+
+        .rol-organizador {
+            background: rgba(33, 150, 243, 0.3);
+            border: 2px solid rgba(33, 150, 243, 0.6);
+        }
+
+        .rol-jurado {
+            background: rgba(156, 39, 176, 0.3);
+            border: 2px solid rgba(156, 39, 176, 0.6);
+        }
+
+        .rol-representante {
+            background: rgba(76, 175, 80, 0.3);
+            border: 2px solid rgba(76, 175, 80, 0.6);
+        }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .status-activo {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.5);
+            color: #a5d6a7;
+        }
+
+        .status-inactivo {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid rgba(244, 67, 54, 0.5);
+            color: #ef9a9a;
+        }
+
+        .btn-cambiar-rol {
+            background: rgba(255, 152, 0, 0.8);
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-cambiar-rol:hover {
+            background: rgba(255, 152, 0, 1);
+            transform: translateY(-1px);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: rgba(102, 126, 234, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            color: white;
+        }
+
+        .modal-header {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .modal-body {
+            margin-bottom: 20px;
+        }
+
+        .usuario-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .usuario-nombre {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .usuario-email {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: 'Fira Code', monospace;
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: #764ba2;
+            color: white;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: rgba(76, 175, 80, 0.9);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: rgba(76, 175, 80, 1);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message-success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 2px solid rgba(76, 175, 80, 0.5);
+            color: #a5d6a7;
+        }
+
+        .message-error {
+            background: rgba(244, 67, 54, 0.2);
+            border: 2px solid rgba(244, 67, 54, 0.5);
+            color: #ef9a9a;
+        }
+
+        .loading {
+            text-align: center;
+            color: white;
+            padding: 40px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+        <button class="btn-volver" onclick="window.history.back()">← Volver</button>
+
+        <div class="page-header">
+            <h1>👥 Gestionar Roles de Usuarios</h1>
+            <p>Asigna y modifica roles de los usuarios del sistema</p>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div id="loading" class="loading">
+            Cargando usuarios...
+        </div>
+
+        <div id="tableContainer" class="usuarios-table-container" style="display: none;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre Completo</th>
+                        <th>Correo</th>
+                        <th>Rol Actual</th>
+                        <th>Estado</th>
+                        <th>Último Acceso</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="usuariosTableBody">
+                    <!-- Los usuarios se cargarán aquí -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal para cambiar rol -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">Cambiar Rol de Usuario</div>
+            
+            <div class="modal-body">
+                <div class="usuario-info" id="usuarioInfo">
+                    <!-- Info del usuario se cargará aquí -->
+                </div>
+
+                <form id="cambiarRolForm">
+                    <input type="hidden" id="idUsuario">
+                    
+                    <div class="form-group">
+                        <label for="nuevoRol">Nuevo Rol:</label>
+                        <select id="nuevoRol" required>
+                            <option value="">Selecciona un rol</option>
+                            <option value="1">Administrador</option>
+                            <option value="2">Organizador</option>
+                            <option value="3">Jurado</option>
+                            <option value="4">Representante</option>
+                        </select>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" onclick="cerrarModal()">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" id="btnGuardar">Cambiar Rol</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let usuarioSeleccionado = null;
+
+        // Cargar usuarios al iniciar
+        window.addEventListener('DOMContentLoaded', cargarUsuarios);
+
+        async function cargarUsuarios() {
+            try {
+                const response = await fetch('http://localhost:8080/api/usuarios');
+                const usuarios = await response.json();
+
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('tableContainer').style.display = 'block';
+
+                const tbody = document.getElementById('usuariosTableBody');
+                tbody.innerHTML = '';
+
+                usuarios.forEach(usuario => {
+                    tbody.appendChild(crearFilaUsuario(usuario));
+                });
+
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('loading').style.display = 'none';
+                showMessage('Error al cargar los usuarios', 'error');
+            }
+        }
+
+        function crearFilaUsuario(usuario) {
+            const tr = document.createElement('tr');
+            tr.id = `usuario-${usuario.idUsuario}`;
+
+            const rolClass = getRolClass(usuario.rol.nombreRol);
+            const statusClass = usuario.activo ? 'status-activo' : 'status-inactivo';
+            const statusText = usuario.activo ? 'Activo' : 'Inactivo';
+
+            const ultimoAcceso = usuario.ultimoAcceso 
+                ? new Date(usuario.ultimoAcceso).toLocaleString('es-PE')
+                : 'Nunca';
+
+            tr.innerHTML = `
+                <td>${usuario.idUsuario}</td>
+                <td><strong>${usuario.nombreCompleto || usuario.nombre}</strong></td>
+                <td>${usuario.correo}</td>
+                <td><span class="rol-badge ${rolClass}">${usuario.rol.nombreRol}</span></td>
+                <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                <td style="font-size: 12px;">${ultimoAcceso}</td>
+                <td>
+                    <button class="btn-cambiar-rol" onclick='abrirModal(${JSON.stringify(usuario)})'>
+                        🔄 Cambiar
+                    </button>
+                </td>
+            `;
+
+            return tr;
+        }
+
+        function getRolClass(nombreRol) {
+            const roles = {
+                'Administrador': 'rol-admin',
+                'Organizador': 'rol-organizador',
+                'Jurado': 'rol-jurado',
+                'Representante': 'rol-representante'
+            };
+            return roles[nombreRol] || 'rol-representante';
+        }
+
+        function abrirModal(usuario) {
+            usuarioSeleccionado = usuario;
+
+            document.getElementById('usuarioInfo').innerHTML = `
+                <div class="usuario-nombre">${usuario.nombreCompleto || usuario.nombre}</div>
+                <div class="usuario-email">${usuario.correo}</div>
+            `;
+
+            document.getElementById('idUsuario').value = usuario.idUsuario;
+            document.getElementById('nuevoRol').value = usuario.rol.idRol;
+
+            document.getElementById('modal').classList.add('show');
+        }
+
+        function cerrarModal() {
+            document.getElementById('modal').classList.remove('show');
+            usuarioSeleccionado = null;
+        }
+
+        document.getElementById('cambiarRolForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const idUsuario = document.getElementById('idUsuario').value;
+            const idRol = parseInt(document.getElementById('nuevoRol').value);
+
+            if (!idRol) {
+                showMessage('Selecciona un rol', 'error');
+                return;
+            }
+
+            // Verificar que sea diferente al actual
+            if (idRol === usuarioSeleccionado.rol.idRol) {
+                showMessage('El usuario ya tiene ese rol', 'error');
+                return;
+            }
+
+            const btnGuardar = document.getElementById('btnGuardar');
+            btnGuardar.disabled = true;
+            btnGuardar.textContent = 'Cambiando...';
+
+            try {
+                const response = await fetch(`http://localhost:8080/api/usuarios/${idUsuario}/rol`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ idRol: idRol })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showMessage('¡Rol actualizado exitosamente!', 'success');
+                    cerrarModal();
+                    cargarUsuarios();
+                } else {
+                    showMessage(data.message || 'Error al cambiar el rol', 'error');
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage('Error al conectar con el servidor', 'error');
+            } finally {
+                btnGuardar.disabled = false;
+                btnGuardar.textContent = 'Cambiar Rol';
+            }
+        });
+
+        function showMessage(text, type) {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = text;
+            messageEl.className = 'message show message-' + type;
+            
+            setTimeout(() => {
+                messageEl.classList.remove('show');
+            }, 5000);
+        }
+    </script>
+</body>
+
+</html>

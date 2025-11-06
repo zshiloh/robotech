@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard - ROBOTECH Plataforma de torneos de robótica">
+    <title>ROBOTECH - Dashboard</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="shortcut icon" href="../img/icon.png" type="image/x-icon">
+</head>
+
+<body>
+    <div id="grid-overlay" class="grid-overlay"></div>
+    <div id="background-blob" class="blob"></div>
+
+    <main id="main-content">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <div class="user-info">
+                    <div>
+                        <div class="welcome-text" id="welcome-text">Cargando...</div>
+                        <div class="role-badge" id="role-badge">...</div>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <a href="../index.html" class="btn-back">← Inicio</a>
+                        <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+                    </div>
+                </div>
+
+                <div class="quick-stats" id="quick-stats">
+                    <div class="stat-card" id="stat-categorias">
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Categorías</div>
+                    </div>
+                    <div class="stat-card" id="stat-clubes-activos">
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Clubes Activos</div>
+                    </div>
+                    <div class="stat-card" id="stat-clubes-pendientes">
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Clubes Pendientes</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid" id="dashboard-content">
+
+                <a href="./registrar-club.html" class="dashboard-card" data-roles="Administrador">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                            <path d="M9 22v-4h6v4"></path>
+                            <path d="M8 6h.01"></path>
+                            <path d="M16 6h.01"></path>
+                            <path d="M12 6h.01"></path>
+                            <path d="M12 10h.01"></path>
+                            <path d="M12 14h.01"></path>
+                            <path d="M16 10h.01"></path>
+                            <path d="M16 14h.01"></path>
+                            <path d="M8 10h.01"></path>
+                            <path d="M8 14h.01"></path>
+                        </svg>
+                    </div>
+                    <div class="card-title">Registrar Club</div>
+                    <div class="card-description">Registrar un nuevo club en el sistema</div>
+                </a>
+
+                <a href="./validar-clubes.html" class="dashboard-card" data-roles="Administrador,Organizador">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <div class="card-title">Validar Clubes</div>
+                    <div class="card-description">Aprobar o rechazar clubes pendientes</div>
+                </a>
+
+                <a href="./inscribir-competidor.html" class="dashboard-card" data-roles="Administrador,Representante">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="8.5" cy="7" r="4"></circle>
+                            <line x1="20" y1="8" x2="20" y2="14"></line>
+                            <line x1="23" y1="11" x2="17" y2="11"></line>
+                        </svg>
+                    </div>
+                    <div class="card-title">Inscribir Competidor</div>
+                    <div class="card-description" data-role-text="Administrador">Registrar nuevos competidores</div>
+                    <div class="card-description" data-role-text="Representante" style="display: none;">Registrar nuevos
+                        competidores para mi club</div>
+                </a>
+
+                <a href="./gestionar-categorias.html" class="dashboard-card" data-roles="Administrador,Organizador">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                            <path d="M4 22h16"></path>
+                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                        </svg>
+                    </div>
+                    <div class="card-title">Gestionar Categorías</div>
+                    <div class="card-description" data-role-text="Administrador">Crear y administrar categorías</div>
+                    <div class="card-description" data-role-text="Organizador" style="display: none;">Crear y
+                        administrar categorías</div>
+                </a>
+
+                <a href="./gestionar-roles.html" class="dashboard-card" data-roles="Administrador">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div class="card-title">Gestionar Roles</div>
+                    <div class="card-description">Asignar y modificar roles de usuarios</div>
+                </a>
+
+                <div class="dashboard-card" data-roles="Administrador" data-action="verTodosLosClubes">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                        </svg>
+                    </div>
+                    <div class="card-title">Ver Todos los Clubes</div>
+                    <div class="card-description">Listar todos los clubes registrados</div>
+                </div>
+
+                <div class="dashboard-card" data-roles="Administrador,Organizador,Jurado" data-action="verCompetidores">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="6" y1="12" x2="10" y2="12"></line>
+                            <line x1="8" y1="10" x2="8" y2="14"></line>
+                            <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                            <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                        </svg>
+                    </div>
+                    <div class="card-title">Ver Competidores</div>
+                    <div class="card-description" data-role-text="Administrador">Listar todos los competidores inscritos
+                    </div>
+                    <div class="card-description" data-role-text="Organizador" style="display: none;">Listar
+                        competidores inscritos</div>
+                    <div class="card-description" data-role-text="Jurado" style="display: none;">Lista de competidores
+                    </div>
+                </div>
+
+                <div class="dashboard-card" data-roles="Representante" data-action="verMisCompetidores">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div class="card-title">Mis Competidores</div>
+                    <div class="card-description">Ver lista de competidores de mi club</div>
+                </div>
+
+                <div class="dashboard-card" data-roles="Representante" data-action="verInfoClub">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                            <path d="M9 22v-4h6v4"></path>
+                            <path d="M8 6h.01"></path>
+                            <path d="M16 6h.01"></path>
+                            <path d="M12 6h.01"></path>
+                            <path d="M12 10h.01"></path>
+                            <path d="M12 14h.01"></path>
+                            <path d="M16 10h.01"></path>
+                            <path d="M16 14h.01"></path>
+                            <path d="M8 10h.01"></path>
+                            <path d="M8 14h.01"></path>
+                        </svg>
+                    </div>
+                    <div class="card-title">Información del Club</div>
+                    <div class="card-description">Ver detalles de mi club</div>
+                </div>
+
+                <a href="./gestionar-categorias.html" class="dashboard-card"
+                    data-roles="Representante,Jurado,Competidor">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                            <path d="M4 22h16"></path>
+                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                        </svg>
+                    </div>
+                    <div class="card-title">Ver Categorías</div>
+                    <div class="card-description" data-role-text="Representante">Consultar categorías disponibles</div>
+                    <div class="card-description" data-role-text="Jurado" style="display: none;">Consultar categorías
+                    </div>
+                    <div class="card-description" data-role-text="Competidor" style="display: none;">Consultar
+                        categorías disponibles</div>
+                </a>
+
+                <div class="dashboard-card" data-roles="Organizador" data-action="verEstadisticas">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="20" x2="12" y2="10"></line>
+                            <line x1="18" y1="20" x2="18" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="16"></line>
+                        </svg>
+                    </div>
+                    <div class="card-title">Estadísticas</div>
+                    <div class="card-description">Reportes del torneo</div>
+                </div>
+
+                <div class="dashboard-card" data-roles="Jurado" data-action="registrarResultados">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="card-title">Registrar Resultados</div>
+                    <div class="card-description">Ingresar puntajes</div>
+                </div>
+
+                <div class="dashboard-card" data-roles="Competidor" data-action="verMisCompetencias">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                            <path d="M4 22h16"></path>
+                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                        </svg>
+                    </div>
+                    <div class="card-title">Mis Competencias</div>
+                    <div class="card-description">Ver mis inscripciones y torneos</div>
+                </div>
+
+                <div class="dashboard-card" data-roles="Competidor" data-action="verRankings">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="20" x2="12" y2="10"></line>
+                            <line x1="18" y1="20" x2="18" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="16"></line>
+                        </svg>
+                    </div>
+                    <div class="card-title">Rankings</div>
+                    <div class="card-description">Ver tabla de posiciones</div>
+                </div>
+
+                <div class="dashboard-card" data-roles="Competidor" data-action="verPerfil">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="card-title">Mi Perfil</div>
+                    <div class="card-description">Ver y editar mi información</div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/dashboard.js"></script>
+</body>
+
+</html>

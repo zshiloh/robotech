@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROBOTECH - Registrar Club</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="shortcut icon" href="../img/icon.png" type="image/x-icon">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Fira Code', monospace;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .page-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .form-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            transition: all 0.3s;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: rgba(76, 175, 80, 0.9);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: rgba(76, 175, 80, 1);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:disabled {
+            background: rgba(128, 128, 128, 0.5);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideIn 0.3s;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message-success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 2px solid rgba(76, 175, 80, 0.5);
+            color: #a5d6a7;
+        }
+
+        .message-error {
+            background: rgba(244, 67, 54, 0.2);
+            border: 2px solid rgba(244, 67, 54, 0.5);
+            color: #ef9a9a;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .required {
+            color: #ff6b6b;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+        <div class="page-header">
+            <h1>📋 Registrar Nuevo Club</h1>
+            <p>Completa el formulario para registrar tu club en ROBOTECH</p>
+        </div>
+
+        <div class="form-card">
+            <div id="message" class="message"></div>
+
+            <form id="registrarClubForm">
+                <div class="form-group">
+                    <label for="nombreClub">Nombre del Club <span class="required">*</span></label>
+                    <input type="text" id="nombreClub" name="nombreClub" placeholder="Ej: Club de Robótica San Marcos"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="representante">Nombre del Representante <span class="required">*</span></label>
+                    <input type="text" id="representante" name="representante" placeholder="Ej: Carlos Pérez López"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="correoRepresentante">Correo del Representante <span class="required">*</span></label>
+                    <input type="email" id="correoRepresentante" name="correoRepresentante"
+                        placeholder="Ej: carlos.perez@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefono">Teléfono <span class="required">*</span></label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="Ej: 987654321" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="direccion">Dirección <span class="required">*</span></label>
+                    <textarea id="direccion" name="direccion" placeholder="Ej: Av. Universitaria 1801, Lima"
+                        required></textarea>
+                </div>
+
+                <div class="btn-container">
+                    <button type="button" class="btn btn-secondary" onclick="volver()">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="btnSubmit">
+                        Registrar Club
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('registrarClubForm');
+        const btnSubmit = document.getElementById('btnSubmit');
+        const messageEl = document.getElementById('message');
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            // Obtener datos del formulario
+            const clubData = {
+                nombreClub: document.getElementById('nombreClub').value.trim(),
+                representante: document.getElementById('representante').value.trim(),
+                correoRepresentante: document.getElementById('correoRepresentante').value.trim(),
+                telefono: document.getElementById('telefono').value.trim(),
+                direccion: document.getElementById('direccion').value.trim()
+            };
+
+            // Validaciones
+            if (!clubData.nombreClub || !clubData.representante || !clubData.correoRepresentante ||
+                !clubData.telefono || !clubData.direccion) {
+                showMessage('Por favor completa todos los campos', 'error');
+                return;
+            }
+
+            // Validar email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(clubData.correoRepresentante)) {
+                showMessage('Por favor ingresa un correo válido', 'error');
+                return;
+            }
+
+            // Validar teléfono (9 dígitos)
+            if (!/^\d{9}$/.test(clubData.telefono)) {
+                showMessage('El teléfono debe tener 9 dígitos', 'error');
+                return;
+            }
+
+            // Deshabilitar botón
+            btnSubmit.disabled = true;
+            btnSubmit.textContent = 'Registrando...';
+
+            try {
+                // Llamada al backend
+                const response = await fetch('http://localhost:8080/api/clubes', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(clubData)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showMessage('¡Club registrado exitosamente! Estado: Pendiente de validación', 'success');
+
+                    // Limpiar formulario
+                    form.reset();
+
+                    // Redirigir después de 2 segundos
+                    setTimeout(() => {
+                        window.location.href = '../dashboard-admin.html';
+                    }, 2000);
+                } else {
+                    showMessage(data.message || 'Error al registrar el club', 'error');
+                    btnSubmit.disabled = false;
+                    btnSubmit.textContent = 'Registrar Club';
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage('Error al conectar con el servidor. Verifica que el backend esté corriendo.', 'error');
+                btnSubmit.disabled = false;
+                btnSubmit.textContent = 'Registrar Club';
+            }
+        });
+
+        function showMessage(text, type) {
+            messageEl.textContent = text;
+            messageEl.className = 'message show message-' + type;
+
+            setTimeout(() => {
+                messageEl.classList.remove('show');
+            }, 5000);
+        }
+
+        function volver() {
+            window.history.back();
+        }
+    </script>
+</body>
+
+</html>

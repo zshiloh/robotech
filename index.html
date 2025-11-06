@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ROBOTECH - Plataforma líder en torneos de robótica en Latinoamérica">
+    <meta name="keywords" content="robótica, torneos, competencias, robots, sumo, combate, carreras">
+    <meta name="author" content="Equipo Troll">
+    <title>ROBOTECH</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="shortcut icon" href="./img/icon.png" type="image/x-icon">
+</head>
+
+<body>
+    <div id="grid-overlay" class="grid-overlay"></div>
+    <div id="background-blob" class="blob"></div>
+
+    <header id="main-header">
+        <nav id="main-navbar" class="navbar">
+            <a href="#inicio" id="brand-logo" class="logo">
+                <img src="./img/icon.png" alt="ROBOTECH Logo" id="logo-icon" class="logo-icon">
+                <span>ROBOTECH</span>
+            </a>
+            <div id="desktop-nav" class="navbar-tabs">
+                <ul id="nav-menu-list" class="navbar-tabs-ul">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#eventos">Eventos</a></li>
+                    <li><a href="#categorias">Categorías</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li id="auth-nav-item">
+                        <a href="./html/login.html" id="auth-link">Iniciar Sesión</a>
+                        <div id="user-menu" class="user-menu" style="display: none;">
+                            <span id="user-name" class="user-name-display"></span>
+                            <div id="user-dropdown" class="user-dropdown">
+                                <a href="./html/dashboard.html" id="dashboard-link">Dashboard</a>
+                                <a href="#" id="logout-link">Cerrar Sesión</a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div id="hamburger-container" class="hamburger">
+        <div id="hamburger-wrapper" class="hamburgerbase">
+            <button id="hamburger-button" onclick="toggleHamburgerMenu()" aria-label="Menú de navegación">
+                <span class="burger-bar" id="burger-bar1"></span>
+                <span class="burger-bar" id="burger-bar2"></span>
+                <span class="burger-bar" id="burger-bar3"></span>
+            </button>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="mobiletogglemenu">
+        <ul id="mobile-menu-list" class="mobile-ul">
+            <li><a href="#inicio" onclick="closeMobileMenu()">Inicio</a></li>
+            <li><a href="#eventos" onclick="closeMobileMenu()">Eventos</a></li>
+            <li><a href="#categorias" onclick="closeMobileMenu()">Categorías</a></li>
+            <li><a href="#productos" onclick="closeMobileMenu()">Productos</a></li>
+            <li id="mobile-auth-item">
+                <a href="./html/login.html" id="mobile-auth-link">Iniciar Sesión</a>
+            </li>
+            <li id="mobile-user-name" style="display: none;"></li>
+            <li id="mobile-dashboard-item" style="display: none;">
+                <a href="./html/dashboard.html">Dashboard</a>
+            </li>
+            <li id="mobile-logout-item" style="display: none;">
+                <a href="#" onclick="logout()">Cerrar Sesión</a>
+            </li>
+        </ul>
+    </div>
+
+    <section id="hero-section" class="hero">
+        <div class="container">
+            <div id="hero-content" class="hero-content">
+                <div id="hero-text-container" class="hero-text">
+                    <h1 id="hero-title" class="hero-title">
+                        <span class="jello">B</span><span class="jello">i</span><span class="jello">e</span><span
+                            class="jello">n</span><span class="jello">v</span><span class="jello">e</span><span
+                            class="jello">n</span><span class="jello">i</span><span class="jello">d</span><span
+                            class="jello">o</span>
+                        <span class="jello">a</span>
+                        <span class="jello gradient-text">R</span><span class="jello gradient-text">O</span><span
+                            class="jello gradient-text">B</span><span class="jello gradient-text">O</span><span
+                            class="jello gradient-text">T</span><span class="jello gradient-text">E</span><span
+                            class="jello gradient-text">C</span><span class="jello gradient-text">H</span>
+                    </h1>
+                    <p id="hero-subtitle" class="hero-subtitle">
+                        La plataforma definitiva para gestión de torneos de robótica en Latinoamérica.
+                        Conectamos competidores, organizadores y entusiastas de la tecnología.
+                    </p>
+                    <div id="hero-actions" class="hero-buttons">
+                        <a href="./html/register.html" id="btn-register-hero" class="btn btn-primary">Registrarse
+                            Ahora</a>
+                        <a href="#eventos" id="btn-events-hero" class="btn btn-secondary">Ver Eventos</a>
+                    </div>
+                </div>
+
+                <div id="hero-image-container" class="hero-image">
+                    <img src="./img/icon.png" alt="ROBOTECH Robot" id="hero-robot-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="events-section" class="events">
+        <div class="container">
+            <div id="events-header" class="section-header">
+                <h2 id="events-title" class="section-title">Información General de Eventos</h2>
+                <p id="events-subtitle" class="section-subtitle">Descubre las competencias de robótica más emocionantes
+                </p>
+            </div>
+
+            <div id="events-grid" class="events-grid">
+                <div id="event-combate" class="event-card">
+                    <div class="event-icon">⚔️</div>
+                    <div class="event-content">
+                        <h3>Combate Destructivo</h3>
+                        <p>Suele ser una competición de control remoto. En esta prueba, dos robots se enfrentan en
+                            una arena de combate de una medida previamente conocida. Ambos robots tienen un arma a
+                            distancia y un arma para combate cuerpo a cuerpo.</p>
+                    </div>
+                </div>
+
+                <div id="event-sumo" class="event-card">
+                    <div class="event-icon">🤼</div>
+                    <div class="event-content">
+                        <h3>Sumo</h3>
+                        <p>En este estilo de competición dos robots se enfrentan dentro de una zona delimitada; la idea
+                            es que
+                            ambos intentan sacarse mutuamente de esta zona. La competición de sumo robotizado más
+                            importante es el All Japan Robot Sumo.</p>
+                    </div>
+                </div>
+
+                <div id="event-carreras" class="event-card">
+                    <div class="event-icon">🏎️</div>
+                    <div class="event-content">
+                        <h3>Carreras</h3>
+                        <p>Similar al sigue líneas pero los coches no usan símbolos muy evidentes para seguir el
+                            circuito, utilizan sistemas de visión avanzada para reconocer ciertas características de
+                            la pista como los límites laterales del circuito.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="categories-section" class="categories">
+        <div class="container">
+            <div id="categories-header" class="section-header">
+                <h2 id="categories-title" class="section-title">Eventos de Categorías</h2>
+                <p id="categories-subtitle" class="section-subtitle">Explora las diferentes categorías de competencia
+                </p>
+            </div>
+
+            <div id="category-tabs" class="tabs">
+                <button id="tab-combate" class="tab-btn active" onclick="showTab(event, 'combate')">Combate
+                    Destructivo</button>
+                <button id="tab-sumo" class="tab-btn" onclick="showTab(event, 'sumo')">Sumo</button>
+                <button id="tab-carreras" class="tab-btn" onclick="showTab(event, 'carreras')">Carreras</button>
+                <button id="tab-laberinto" class="tab-btn" onclick="showTab(event, 'laberinto')">Laberinto</button>
+            </div>
+
+            <div id="combate" class="tab-content active">
+                <div class="category-info">
+                    <h3>Combate Destructivo con Ruedas</h3>
+                    <p>Esta es una competición emocionante de control remoto. En esta prueba, dos robots se enfrentan en
+                        una arena de combate de una medida previamente conocida. Ambos robots están equipados con un
+                        arma a distancia y un arma para combate cuerpo a cuerpo. El objetivo es incapacitar al robot
+                        oponente o sacarlo de la arena. Esta categoría pone a prueba tanto las habilidades de diseño
+                        mecánico como las estrategias de combate.</p>
+                </div>
+            </div>
+
+            <div id="sumo" class="tab-content">
+                <div class="category-info">
+                    <h3>Sumo</h3>
+                    <p>En este estilo de competición, dos robots se enfrentan dentro de una zona delimitada circular. La
+                        idea es que ambos robots intenten sacarse mutuamente de esta zona utilizando fuerza, estrategia
+                        y velocidad. Los robots deben ser autónomos y usar sensores para detectar al oponente y los
+                        límites del ring. La competición de sumo robotizado más importante es el All Japan Robot Sumo
+                        Tournament.</p>
+                </div>
+            </div>
+
+            <div id="carreras" class="tab-content">
+                <div class="category-info">
+                    <h3>Carreras</h3>
+                    <p>Similar al seguidor de líneas pero más avanzado. Los robots no usan símbolos muy evidentes para
+                        seguir el circuito, sino que utilizan sistemas de visión avanzada para reconocer ciertas
+                        características de la pista como los límites laterales de la misma. Habitualmente disponen del
+                        conocimiento previo sobre el circuito que están recorriendo, lo que permite optimizar su
+                        velocidad y trayectoria.</p>
+                </div>
+            </div>
+
+            <div id="laberinto" class="tab-content">
+                <div class="category-info">
+                    <h3>Laberinto</h3>
+                    <p>Los robots deben encontrar autónomamente la salida de un laberinto complejo. Esta categoría
+                        evalúa los algoritmos de navegación, la capacidad de mapeo del entorno y la eficiencia en la
+                        toma de decisiones. Los robots más avanzados pueden recordar el camino y optimizar su ruta en
+                        intentos posteriores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products-section" class="products">
+        <div class="container">
+            <div id="products-header" class="section-header">
+                <h2 id="products-title" class="section-title">Productos</h2>
+                <p id="products-subtitle" class="section-subtitle">Merchandising oficial de ROBOTECH</p>
+            </div>
+
+            <div id="products-grid" class="products-grid grid-2">
+                <div id="product-polos" class="product-card card hover-scale">
+                    <div class="product-icon">👕</div>
+                    <h3 class="card-title">Polos</h3>
+                    <p class="card-text">Polos oficiales del torneo con diseños exclusivos de robótica</p>
+                </div>
+
+                <div id="product-gorras" class="product-card card hover-scale">
+                    <div class="product-icon">🧢</div>
+                    <h3 class="card-title">Gorras</h3>
+                    <p class="card-text">Gorras deportivas con el logo oficial de ROBOTECH</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cta-section" class="cta">
+        <div class="container text-center">
+            <h2 id="cta-title">¿Listo para Competir?</h2>
+            <p id="cta-description">Únete a la comunidad de robótica más grande de Latinoamérica</p>
+            <a href="./html/register.html" id="btn-cta-register" class="btn btn-primary mt-2">Crear Cuenta Gratis</a>
+        </div>
+    </section>
+
+    <footer id="main-footer" class="footer">
+        <div id="footer-content" class="footer-content">
+            <div id="footer-brand" class="footer-brand">
+                <div id="footer-logo" class="footer-logo">
+                    <img src="./img/icon.png" alt="ROBOTECH" id="footer-logo-icon" class="footer-logo-icon">
+                    <span class="footer-logo-text">ROBOTECH</span>
+                </div>
+                <p id="footer-description" class="footer-description">
+                    La plataforma líder en torneos de robótica en Latinoamérica. Innovación, competencia y tecnología al
+                    alcance de todos.
+                </p>
+                <div id="social-links" class="social-links">
+                    <a href="#" class="social-link" aria-label="Facebook">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Twitter">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="YouTube">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div id="footer-info" class="footer-info">
+                <div id="footer-quick-links" class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#eventos">Eventos</a></li>
+                        <li><a href="#categorias">Categorías</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="./html/register.html">Registrarse</a></li>
+                    </ul>
+                </div>
+
+                <div id="footer-resources" class="footer-section">
+                    <h4>Recursos</h4>
+                    <ul>
+                        <li><a href="#">Reglamentos</a></li>
+                        <li><a href="#">Calendario</a></li>
+                        <li><a href="#">Rankings</a></li>
+                        <li><a href="#">Tutoriales</a></li>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+                <div id="footer-contact" class="footer-section">
+                    <h4>Contacto</h4>
+                    <div class="contact-item">
+                        <span class="contact-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                </path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </span>
+                        <span>info@robotech.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                </path>
+                            </svg>
+                        </span>
+                        <span>+51 999 888 777</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </span>
+                        <span>Lima, Perú</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="footer-bottom" class="footer-bottom">
+            <p>&copy; 2025 ROBOTECH. Todos los derechos reservados.</p>
+            <p>Desarrollado por el equipo Troll</p>
+        </div>
+    </footer>
+
+    <script src="./js/main.js"></script>
+    <script src="./js/index.js"></script>
+
+</body>
+
+</html>
